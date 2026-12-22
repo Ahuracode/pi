@@ -1,0 +1,26 @@
+{
+  "defaultProvider": "router",
+  "defaultModel": "auto",
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 16384,
+    "keepRecentTokens": 30000
+  },
+  "defaultTools": [
+    "vision",
+    "ocr_fa",
+    "ocr_en",
+    "transcribe",
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "subagent",
+    "tool_search"
+  ],
+  "retry": {
+    "enabled": true,
+    "maxRetries": 3,
+    "baseDelayMs": 2000
+  }
+}
