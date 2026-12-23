@@ -21,10 +21,12 @@ Every file is a standalone Pi extension: copy the folder into `~/.pi/agent/exten
 | `ocr.ts` | `ocr_fa`, `ocr_en` | Local OCR for Persian and English images via local CLI tools. Edit the command paths. |
 | `transcribe.ts` | `transcribe` | Local Persian speech-to-text via a local script. Edit the script path. |
 | `web-search.ts` | `web_search`, `web_fetch` | Web search (Bing result page, no API key) and page text extraction. |
+| `cortexkg.ts` | `cortex_remember`, `cortex_recall`, `cortex_forget`, `cortex_review`, `cortex_stats` | Knowledge-graph memory that shares CortexKG's on-disk `graph_memory.json` format, so the CortexKG Streamlit app can open the same graph. Extraction goes through an OpenAI-compatible router. |
+| `prune.ts` | (none) | Hermes-style proactive context pruning: before each LLM call, trims the middle of old, very large tool results without calling the model. Keeps the newest 20 messages intact. |
 
 ## Enabling deferred tools (`tool_search`)
 
-The memory, skills, todo, clarify, delegate and search tools use `exposure: "deferred"`, so they are
+The memory, skills, todo, clarify, delegate, search and cortex tools use `exposure: "deferred"`, so they are
 not declared to the model on every request. To let the model discover and activate them with
 `tool_search`, add `tool_search` to `defaultTools` in `settings.json` (see `settings.example.json`).
 
@@ -44,5 +46,5 @@ Then add the list of discoverable tools to your `AGENTS.md` (see `AGENTS.snippet
 
 - No API keys, tokens, chat ids or account details are stored here. Model providers and credentials
   are configured separately in `models.json` / `auth.json`.
-- `vision.ts`, `ocr.ts` and `transcribe.ts` call local servers/scripts at example paths; adapt them.
+- `vision.ts`, `ocr.ts`, `transcribe.ts` and `cortexkg.ts` call local servers/scripts at example paths; adapt them. `cortexkg.ts` reads `CORTEXKG_DIR`, `CORTEXKG_ROUTER_URL`, `CORTEXKG_MODEL` and `CORTEXKG_API_KEY` from the environment.
 - This folder is not part of the upstream build. It is an add-on pack kept in this fork.

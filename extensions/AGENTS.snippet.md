@@ -11,3 +11,4 @@ Some tools are not declared up front. When you need one of them, first call
 - `todo_list`: task list for multi-step work
 - `clarify`: ask the user a clear question when something is ambiguous
 - `delegate_task`: send work to an isolated subagent with a model override and spawn ledger
+- `cortex_remember` / `cortex_recall` / `cortex_forget` / `cortex_review` / `cortex_stats`: knowledge-graph memory shared with CortexKG
